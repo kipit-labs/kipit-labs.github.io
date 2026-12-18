@@ -87,6 +87,16 @@ const LOGOS: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
+  // The app icon from kipitspend's web/public/icon.svg: income up, spending down (dimmer).
+  kipitspend: (
+    <>
+      <rect x="1" y="1" width="24" height="24" rx="5" fill="#1c2410" />
+      <g fill="none" stroke="#a3e635" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M7.5 20.5v-6.5M5.3 16.2l2.2-2.2 2.2 2.2" />
+        <path d="M12.5 14v6.5M10.3 18.3l2.2 2.2 2.2-2.2" stroke="#5f8a22" />
+      </g>
+    </>
+  ),
   kipitidy: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#1a1530" />
