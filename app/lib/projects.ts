@@ -91,6 +91,14 @@ export const PROJECTS: Project[] = [
     status: "In the works",
     links: [repo("kipitshare")],
   },
+  {
+    id: "kipitspend",
+    name: "kipitspend",
+    slot: 6,
+    description: "Track what goes out and what comes in, then plan and split trips with friends",
+    status: "In the works",
+    links: [repo("kipitspend")],
+  },
 ];
 
 // A project added with a taken or missing slot fails the build instead of hiding another one.
