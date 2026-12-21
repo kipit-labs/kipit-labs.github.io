@@ -75,7 +75,7 @@ export const PROJECTS: Project[] = [
     description:
       "One account for every kipit-labs app deployed together: OpenID Connect provider plus shared profiles and friends. Go + SQLite.",
     status: "In the works",
-    links: [repo("kipitid"), releases("kipitid")],
+    links: [website("kipitid"), repo("kipitid"), releases("kipitid")],
   },
   {
     id: "kipitchat",
