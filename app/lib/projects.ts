@@ -27,6 +27,7 @@ export type Project = {
   links: { label: string; href: string }[];
 };
 
+const releases = (id: string) => ({ label: "Releases", href: `https://github.com/kipit-labs/${id}/releases` });
 const repo = (id: string) => ({ label: "Source", href: `https://github.com/kipit-labs/${id}` });
 
 export const PROJECTS: Project[] = [
@@ -57,7 +58,7 @@ export const PROJECTS: Project[] = [
     description:
       "Self-hosted workout tracker: routines, live set logging with rest timer, records and progress, friends' feed. Go + SQLite backend, React PWA frontend.",
     status: "In the works",
-    links: [repo("kipitfit")],
+    links: [repo("kipitfit"), releases("kipitfit")],
   },
   {
     id: "kipitidy",
@@ -73,7 +74,7 @@ export const PROJECTS: Project[] = [
     description:
       "One account for every kipit-labs app deployed together: OpenID Connect provider plus shared profiles and friends. Go + SQLite.",
     status: "In the works",
-    links: [repo("kipitid")],
+    links: [repo("kipitid"), releases("kipitid")],
   },
   {
     id: "kipitchat",
@@ -81,7 +82,7 @@ export const PROJECTS: Project[] = [
     slot: 7,
     description: "Low-RAM chat for communities: text channels and voice, as a PWA",
     status: "In the works",
-    links: [repo("kipitchat")],
+    links: [repo("kipitchat"), releases("kipitchat")],
   },
   {
     id: "kipitshare",
@@ -89,7 +90,7 @@ export const PROJECTS: Project[] = [
     slot: 5,
     description: "Share big files with people who have no account: a link, a password, a few downloads",
     status: "In the works",
-    links: [repo("kipitshare")],
+    links: [repo("kipitshare"), releases("kipitshare")],
   },
   {
     id: "kipitspend",
@@ -97,7 +98,7 @@ export const PROJECTS: Project[] = [
     slot: 6,
     description: "Track what goes out and what comes in, then plan and split trips with friends",
     status: "In the works",
-    links: [repo("kipitspend")],
+    links: [repo("kipitspend"), releases("kipitspend")],
   },
 ];
 
