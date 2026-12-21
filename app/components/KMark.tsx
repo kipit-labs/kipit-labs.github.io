@@ -6,7 +6,7 @@ import { ProjectLogo } from "./logos";
 const STEP = 76;
 
 /**
- * The big K of the hero: a taken dot links to its project's card and shows a
+ * The big K of the hero: a taken dot opens its project's website and shows a
  * card of the project on hover or focus; a free dot is drawn as a ring.
  */
 export function KMark() {
@@ -24,7 +24,7 @@ export function KMark() {
           return p ? (
             <a
               key={i}
-              href={`#${p.id}`}
+              href={p.links[0].href}
               className="k-dot"
               style={style}
               aria-label={p.name}

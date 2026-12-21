@@ -1,4 +1,4 @@
-# Publishes the site to GitHub Pages at kipitlabs.mathieuhoyer.fr on each push to main.
+# Publishes the site to GitHub Pages at kipit-labs.github.io on each push to main.
 name: pages
 
 on:

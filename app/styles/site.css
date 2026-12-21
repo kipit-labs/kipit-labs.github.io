@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
   --bg: #16161a;
   --panel: #1b1b20;
   --pop: #222228;
@@ -13,10 +13,28 @@
   --display: "Bricolage Grotesque Variable", system-ui, sans-serif;
 }
 
+/* The system's theme: the dark one above, or this light one. */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f7f7f8;
+    --panel: #ffffff;
+    --pop: #ffffff;
+    --rule: #e4e4e9;
+    --rule-strong: #d2d2d9;
+    --ink: #16161a;
+    --ink-soft: #4a4a53;
+    --ink-mute: #6b6b75;
+  }
+  a:hover { color: #000; }
+  .k-pop { box-shadow: 0 12px 32px rgb(0 0 0 / 0.12); }
+  /* The free white dot, on white. */
+  .k-dot.free { box-shadow: 0 0 0 1px var(--rule-strong), inset 0 0 0 1px var(--rule-strong); }
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: var(--ink); }
-a:hover { color: #fff; }
+a:hover { color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -59,17 +77,36 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-rad
   .k-pop { display: none; }
 }
 
-.projects { display: flex; flex-direction: column; gap: 24px; padding-bottom: 112px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 20px; }
-.card { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 16px; padding: 28px; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); transition: border-color 0.15s; }
-.card:hover, .card:target { border-color: var(--dot); }
-.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.card h3 { margin: 0; font: 700 34px var(--display); letter-spacing: -0.03em; }
-.card p { margin: 0; flex-grow: 1; color: var(--ink-soft); }
-.status { font: 12px var(--mono); color: var(--dot); }
-.links { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 500; font-size: 15px; }
-.mini-k { display: grid; grid-template-columns: repeat(4, 8px); grid-auto-rows: 8px; gap: 3px; }
-.mini-k span { border-radius: 50%; }
+.group { --gap: clamp(56px, 8vw, 112px); display: flex; flex-direction: column; gap: var(--gap); padding-bottom: clamp(72px, 10vw, 128px); }
+
+/* An app: its website's picture beside its words, sides swapping from one app to the next. */
+.app { scroll-margin-top: 24px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(32px, 5vw, 72px); }
+.app.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.app.flip .shot { order: 2; }
+.shot { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--dot) 70%, transparent), 0 2px 6px rgb(0 0 0 / 0.15); transition: transform 0.25s; }
+.shot:hover { transform: translateY(-4px); }
+.shot img { display: block; width: 100%; height: auto; }
+.app-text { display: flex; flex-direction: column; gap: 18px; }
+.app-name { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.app-name h3 { margin: 0; font: 700 22px var(--display); letter-spacing: -0.02em; }
+.tagline { margin: 0; font: 750 clamp(32px, 3.6vw, 48px)/1.02 var(--display); letter-spacing: -0.035em; text-wrap: balance; }
+.app-text p:not(.tagline) { margin: 0; color: var(--ink-soft); text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-weight: 500; font-size: 15px; }
+.links .go { padding: 10px 20px; border-radius: 999px; background: var(--dot); color: #16161a; text-decoration: none; font-weight: 600; }
+.links .go:hover { color: #16161a; filter: brightness(1.08); }
+.app:target .shot { outline: 3px solid var(--dot); outline-offset: 6px; }
+
+@media (max-width: 860px) {
+  .app, .app.flip { grid-template-columns: 1fr; gap: 24px; }
+  .app.flip .shot { order: 0; }
+}
+
+/* kipitidy: no website, so a line rather than a band. */
+.kit { scroll-margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; padding: 24px 28px; border: 1px solid var(--rule); border-radius: 18px; background: var(--panel); }
+.kit > div:first-of-type { flex: 1 1 320px; }
+.kit h3 { margin: 0 0 4px; font: 700 22px var(--display); letter-spacing: -0.02em; }
+.kit p { margin: 0; color: var(--ink-soft); }
+.kit:target { border-color: var(--dot); }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 32px 0 48px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-mute); }
 footer a { color: var(--ink-soft); }
