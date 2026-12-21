@@ -23,7 +23,8 @@ export type Project = {
   slot: number;
   /** The GitHub repository's description. */
   description: string;
-  status?: string;
+  /** Its website's headline, said again on this page next to the website's picture (public/apps/<id>.webp). */
+  tagline?: string;
   links: { label: string; href: string }[];
 };
 
@@ -35,9 +36,10 @@ export const PROJECTS: Project[] = [
   {
     id: "kipitiny",
     name: "kipitiny",
+    tagline: "Your server is for your apps.",
     slot: 3,
     description:
-      "Lightweight self-hosted PaaS: deploy Docker apps and Databases with automatic HTTPS, verified backups, zero-downtime deploys and Cloudflare DNS/tunnels. A single Go binary with a small memory footprint.",
+      "Self-hosted PaaS for Docker apps and databases: automatic HTTPS, verified backups, zero-downtime deploys, Cloudflare DNS and tunnels, AI agents over MCP. One Go binary in about 15 MB of RAM.",
     links: [
       { label: "Website", href: "https://kipitiny.mathieuhoyer.fr" },
       { label: "Live demo", href: "https://kipitiny.mathieuhoyer.fr/demo" },
@@ -47,58 +49,63 @@ export const PROJECTS: Project[] = [
   {
     id: "kipitrek",
     name: "kipitrek",
+    tagline: "Every hike you've recorded, on one map.",
     slot: 4,
     description:
-      "Self-hosted GPX viewer: import your GPX files and see all your hikes on one map. Go + PostGIS backend, React + MapLibre frontend.",
+      "Self-hosted hiking map: import the GPX files from your watch or phone, see every hike on one map, and open one to see how the climb went. Go and PostGIS, React and MapLibre.",
     links: [{ label: "Website", href: "https://kipitrek.mathieuhoyer.fr" }, repo("kipitrek")],
   },
   {
     id: "kipitfit",
     name: "kipitfit",
+    tagline: "Load it, lift it, log it.",
     slot: 2,
     description:
-      "Self-hosted workout tracker: routines, live set logging with rest timer, records and progress, friends' feed. Go + SQLite backend, React PWA frontend.",
-    status: "In the works",
+      "Self-hosted workout tracker in the spirit of Hevy: routines, live set logging with a rest timer, records and progress, a friends' feed. PWA, one Go binary with SQLite.",
     links: [website("kipitfit"), repo("kipitfit"), releases("kipitfit")],
   },
   {
     id: "kipitidy",
     name: "kipitidy",
     slot: 1,
-    description: "kipit-labs UI kit: compact shadcn-based React components and their Tailwind v4 theme.",
+    description:
+      "The kipit-labs UI kit: compact React components on shadcn/ui, with their Tailwind v4 theme.",
     links: [{ label: "npm", href: "https://www.npmjs.com/package/@kipit-labs/kipitidy" }, repo("kipitidy")],
   },
   {
     id: "kipitid",
     name: "kipitid",
+    tagline: "Sign in once, for all your apps.",
     slot: 0,
     description:
-      "One account for every kipit-labs app deployed together: OpenID Connect provider plus shared profiles and friends. Go + SQLite.",
-    status: "In the works",
+      "One sign-in for the apps you host: an OpenID Connect provider with passkeys, plus the profiles and friends the kipit apps share. One Go binary with SQLite.",
     links: [website("kipitid"), repo("kipitid"), releases("kipitid")],
   },
   {
     id: "kipitchat",
     name: "kipitchat",
+    tagline: "Type it, or come and say it.",
     slot: 7,
-    description: "Low-RAM chat for communities: text channels and voice, as a PWA",
-    status: "In the works",
+    description:
+      "Self-hosted chat for communities, in the spirit of Discord: text and voice channels, mentions pushed to your phone. PWA, one Go binary with SQLite, low on RAM.",
     links: [website("kipitchat"), repo("kipitchat"), releases("kipitchat")],
   },
   {
     id: "kipitshare",
     name: "kipitshare",
+    tagline: "Send all 14 GB of it as one link.",
     slot: 5,
-    description: "Share big files with people who have no account: a link, a password, a few downloads",
-    status: "In the works",
+    description:
+      "Self-hosted sharing of big files with people who have no account: a link and a password, a few downloads before a date. Resumable uploads, one Go binary with SQLite.",
     links: [website("kipitshare"), repo("kipitshare"), releases("kipitshare")],
   },
   {
     id: "kipitspend",
     name: "kipitspend",
+    tagline: "Where the money went, and who owes whom.",
     slot: 6,
-    description: "Track what goes out and what comes in, alone or in spaces shared with friends",
-    status: "In the works",
+    description:
+      "Self-hosted money tracker: expenses and income, monthly budgets, bank CSV import, and spaces shared with friends that work out who owes whom. PWA, one Go binary with SQLite.",
     links: [website("kipitspend"), repo("kipitspend"), releases("kipitspend")],
   },
 ];

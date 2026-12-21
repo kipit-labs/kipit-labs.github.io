@@ -121,14 +121,3 @@ const LOGOS: Record<string, React.ReactNode> = {
     </>
   ),
 };
-
-/** The K at card size, with one project's dot lit. */
-export function MiniK({ slot }: { slot: number }) {
-  return (
-    <span className="mini-k" aria-hidden="true">
-      {CELLS.map((s, i) => (
-        <span key={i} style={{ background: s < 0 ? "transparent" : s === slot ? colorOf(s) : "#3a3a42" }} />
-      ))}
-    </span>
-  );
-}

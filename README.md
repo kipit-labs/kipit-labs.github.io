@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>The kipit labs homepage.</b><br>
-  <a href="https://kipitlabs.mathieuhoyer.fr">kipitlabs.mathieuhoyer.fr</a>
+  <a href="https://kipit-labs.github.io">kipit-labs.github.io</a>
 </p>
 
 React Router with every page prerendered to static HTML, published to GitHub Pages by `.github/workflows/pages.yml` on each push to `main`.
@@ -21,7 +21,8 @@ The logo's K is ten dots, each its own colour. A project takes one free dot and 
 
 1. Add the project to `PROJECTS` in `app/lib/projects.ts` with a free `slot` (0–9). Its description is the GitHub repository's description. The build fails if two projects share a slot.
 2. Add its logo to `LOGOS` in `app/components/logos.tsx`; until then it shows a plain tile with its dot.
-3. Add it to the list in `scripts/og.html` and run `pnpm images` (set `CHROME` to a Chrome or Chromium binary) to redraw `public/og.png`.
+3. With a website: set its `tagline` (the website's headline), save the website's `og.png` as `public/apps/<id>.webp`; the home page gives it a band, in the order of `PROJECTS`.
+4. Add it to the list in `scripts/og.html` and run `pnpm images` (set `CHROME` to a Chrome or Chromium binary) to redraw `public/og.png`.
 
 ## SEO
 

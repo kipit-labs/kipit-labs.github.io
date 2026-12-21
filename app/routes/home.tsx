@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { KMark } from "~/components/KMark";
-import { LabLogo, MiniK, ProjectLogo } from "~/components/logos";
-import { PROJECTS, colorOf } from "~/lib/projects";
+import { LabLogo, ProjectLogo } from "~/components/logos";
+import { PROJECTS, colorOf, type Project } from "~/lib/projects";
 import { DESCRIPTION, GITHUB, SITE_URL, seo } from "~/lib/site";
 import type { Route } from "./+types/home";
 
@@ -39,6 +39,44 @@ export const meta: Route.MetaFunction = () => [
   },
 ];
 
+/** Every project with a website gets a band, in PROJECTS' order; kipitidy, with none, a line at the end. */
+const BANDS = PROJECTS.filter((p) => p.tagline);
+const kit = PROJECTS.find((p) => p.id === "kipitidy")!;
+
+function Links({ project: p, first }: { project: Project; first?: string }) {
+  return (
+    <div className="links">
+      {p.links.map((l, i) => (
+        <a key={l.href} href={l.href} className={i === 0 ? first : undefined}>
+          {l.label}
+          <span className="sr-only"> of {p.name}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+/** An app: its website's top as a picture, its headline, and the way there; flip puts the picture on the right. */
+function App({ project: p, flip }: { project: Project; flip: boolean }) {
+  return (
+    <article id={p.id} className={flip ? "app flip" : "app"} style={{ "--dot": colorOf(p.slot) } as CSSProperties}>
+      {/* The Website link below says the same to screen readers and keyboards. */}
+      <a className="shot" href={p.links[0].href} tabIndex={-1} aria-hidden="true">
+        <img src={`/apps/${p.id}.webp`} alt="" width={1200} height={630} loading="lazy" decoding="async" />
+      </a>
+      <div className="app-text">
+        <div className="app-name">
+          <ProjectLogo id={p.id} color={colorOf(p.slot)} size={40} />
+          <h3>{p.name}</h3>
+        </div>
+        <p className="tagline">{p.tagline}</p>
+        <p>{p.description}</p>
+        <Links project={p} first="go" />
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   return (
     <div className="wrap">
@@ -48,7 +86,7 @@ export default function Home() {
           kipit labs
         </a>
         <nav aria-label="Main">
-          <a href="#projects">Projects</a>
+          <a href="#apps">Projects</a>
           <a href={GITHUB}>GitHub</a>
         </nav>
       </header>
@@ -74,33 +112,21 @@ export default function Home() {
           <KMark />
         </section>
 
-        <section id="projects" className="projects" aria-labelledby="projects-title">
-          <h2 id="projects-title" className="eyebrow">
+        <section id="apps" className="group" aria-labelledby="apps-title">
+          <h2 id="apps-title" className="sr-only">
             Projects
           </h2>
-          <div className="cards">
-            {PROJECTS.map((p) => (
-              <article key={p.id} id={p.id} className="card" style={{ "--dot": colorOf(p.slot) } as CSSProperties}>
-                <div className="card-head">
-                  <ProjectLogo id={p.id} color={colorOf(p.slot)} />
-                  <MiniK slot={p.slot} />
-                </div>
-                <div>
-                  <h3>{p.name}</h3>
-                  {p.status && <span className="status">{p.status}</span>}
-                </div>
-                <p>{p.description}</p>
-                <div className="links">
-                  {p.links.map((l) => (
-                    <a key={l.href} href={l.href}>
-                      {l.label}
-                      <span className="sr-only"> of {p.name}</span>
-                    </a>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+          {BANDS.map((p, i) => (
+            <App key={p.id} project={p} flip={i % 2 === 1} />
+          ))}
+          <article id={kit.id} className="kit" style={{ "--dot": colorOf(kit.slot) } as CSSProperties}>
+            <ProjectLogo id={kit.id} color={colorOf(kit.slot)} size={48} />
+            <div>
+              <h3>{kit.name}</h3>
+              <p>{kit.description}</p>
+            </div>
+            <Links project={kit} />
+          </article>
         </section>
       </main>
 

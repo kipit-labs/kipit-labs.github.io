@@ -1,5 +1,5 @@
 /** Where the site is published; canonical URLs, the sitemap and social cards use it. */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://kipitlabs.mathieuhoyer.fr").replace(/\/$/, "");
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://kipit-labs.github.io").replace(/\/$/, "");
 
 export const GITHUB = "https://github.com/kipit-labs";
 
