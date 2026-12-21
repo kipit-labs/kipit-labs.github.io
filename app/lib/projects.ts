@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     id: "kipitspend",
     name: "kipitspend",
     slot: 6,
-    description: "Track what goes out and what comes in, then plan and split trips with friends",
+    description: "Track what goes out and what comes in, alone or in spaces shared with friends",
     status: "In the works",
     links: [website("kipitspend"), repo("kipitspend"), releases("kipitspend")],
   },
