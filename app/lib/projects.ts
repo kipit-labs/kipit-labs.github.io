@@ -44,6 +44,7 @@ export const PROJECTS: Project[] = [
       { label: "Website", href: "https://kipitiny.mathieuhoyer.fr" },
       { label: "Live demo", href: "https://kipitiny.mathieuhoyer.fr/demo" },
       repo("kipitiny"),
+      releases("kipitiny"),
     ],
   },
   {
@@ -53,7 +54,7 @@ export const PROJECTS: Project[] = [
     slot: 4,
     description:
       "Self-hosted hiking map: import the GPX files from your watch or phone, see every hike on one map, and open one to see how the climb went. Go and PostGIS, React and MapLibre.",
-    links: [{ label: "Website", href: "https://kipitrek.mathieuhoyer.fr" }, repo("kipitrek")],
+    links: [{ label: "Website", href: "https://kipitrek.mathieuhoyer.fr" }, repo("kipitrek"), releases("kipitrek")],
   },
   {
     id: "kipitfit",
@@ -70,7 +71,7 @@ export const PROJECTS: Project[] = [
     slot: 1,
     description:
       "The kipit-labs UI kit: compact React components on shadcn/ui, with their Tailwind v4 theme.",
-    links: [{ label: "npm", href: "https://www.npmjs.com/package/@kipit-labs/kipitidy" }, repo("kipitidy")],
+    links: [{ label: "npm", href: "https://www.npmjs.com/package/@kipit-labs/kipitidy" }, repo("kipitidy"), releases("kipitidy")],
   },
   {
     id: "kipitid",
