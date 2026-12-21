@@ -32,6 +32,10 @@
 }
 
 * { box-sizing: border-box; }
+/* The K's dots and the buttons above the projects glide down to their project. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: var(--ink); }
 a:hover { color: var(--ink); }
