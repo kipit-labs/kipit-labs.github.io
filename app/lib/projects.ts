@@ -30,7 +30,7 @@ export type Project = {
 
 const website = (id: string) => ({ label: "Website", href: `https://kipit-labs.github.io/${id}/` });
 const releases = (id: string) => ({ label: "Releases", href: `https://github.com/kipit-labs/${id}/releases` });
-const repo = (id: string) => ({ label: "Source", href: `https://github.com/kipit-labs/${id}` });
+const repo = (id: string) => ({ label: "Source code", href: `https://github.com/kipit-labs/${id}` });
 
 export const PROJECTS: Project[] = [
   {
