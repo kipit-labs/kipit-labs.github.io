@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
     tagline: "Your server is for your apps.",
     slot: 3,
     description:
-      "Self-hosted PaaS for Docker apps and databases: automatic HTTPS, verified backups, zero-downtime deploys, Cloudflare DNS and tunnels, AI agents over MCP. One Go binary in about 15 MB of RAM.",
+      "Self-hosted PaaS for Docker apps and databases: automatic HTTPS, verified backups, zero-downtime deploys, Cloudflare DNS and tunnels, AI agents over MCP. One Go binary with a small footprint.",
     links: [
       { label: "Website", href: "https://kipitiny.mathieuhoyer.fr" },
       { label: "Live demo", href: "https://kipitiny.mathieuhoyer.fr/demo" },
