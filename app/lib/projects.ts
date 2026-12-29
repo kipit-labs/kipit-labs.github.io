@@ -41,8 +41,8 @@ export const PROJECTS: Project[] = [
     description:
       "Self-hosted PaaS for Docker apps and databases: automatic HTTPS, verified backups, zero-downtime deploys, Cloudflare DNS and tunnels, AI agents over MCP. One Go binary with a small footprint.",
     links: [
-      { label: "Website", href: "https://kipitiny.mathieuhoyer.fr" },
-      { label: "Live demo", href: "https://kipitiny.mathieuhoyer.fr/demo" },
+      website("kipitiny"),
+      { label: "Live demo", href: "https://kipit-labs.github.io/kipitiny/demo" },
       repo("kipitiny"),
       releases("kipitiny"),
     ],
@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
     slot: 4,
     description:
       "Self-hosted hiking map: import the GPX files from your watch or phone, see every hike on one map, and open one to see how the climb went. Go and PostGIS, React and MapLibre.",
-    links: [{ label: "Website", href: "https://kipitrek.mathieuhoyer.fr" }, repo("kipitrek"), releases("kipitrek")],
+    links: [website("kipitrek"), repo("kipitrek"), releases("kipitrek")],
   },
   {
     id: "kipitfit",
