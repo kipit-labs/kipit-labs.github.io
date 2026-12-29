@@ -36,7 +36,8 @@ const LOGOS: Record<string, React.ReactNode> = {
   kipitrek: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#1a2b22" />
-      <path d="M5.5 20 9.5 13.5 13.5 20Z" fill="#ff6b4a" stroke="#ff6b4a" strokeWidth="1" strokeLinejoin="round" />
+      <path d="M9 20 12.7 12.4 16.4 20Z" fill="#ff6b4a" stroke="#ff6b4a" strokeWidth="1" strokeLinejoin="round" opacity=".4" />
+      <path d="M5.5 20 9 14.6 12.5 20Z" fill="#ff6b4a" stroke="#ff6b4a" strokeWidth="1" strokeLinejoin="round" />
     </>
   ),
   // The app icon from kipitfit's web/public/icon.svg: a barbell.
@@ -100,10 +101,10 @@ const LOGOS: Record<string, React.ReactNode> = {
   kipitidy: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#1a1530" />
-      <rect x="6" y="8.5" width="5" height="5" rx="1" fill="#8b5cf6" />
-      <rect x="12.5" y="8.5" width="5" height="5" rx="1" fill="#8b5cf6" opacity=".4" />
-      <rect x="6" y="15" width="5" height="5" rx="1" fill="#8b5cf6" />
-      <rect x="12.5" y="15" width="5" height="5" rx="1" fill="#8b5cf6" />
+      <rect x="6" y="11.9" width="3.6" height="3.6" rx=".8" fill="#8b5cf6" />
+      <rect x="10.5" y="11.9" width="3.6" height="3.6" rx=".8" fill="#8b5cf6" opacity=".4" />
+      <rect x="6" y="16.4" width="3.6" height="3.6" rx=".8" fill="#8b5cf6" />
+      <rect x="10.5" y="16.4" width="3.6" height="3.6" rx=".8" fill="#8b5cf6" />
     </>
   ),
   // kipitid's logo.svg: an account in front, a friend behind.
