@@ -39,9 +39,9 @@ export const meta: Route.MetaFunction = () => [
   },
 ];
 
-/** Every project with a website gets a band, in PROJECTS' order; kipitidy, with none, a line at the end. */
+/** Every project with a website gets a band, in PROJECTS' order; those with none, a line at the end. */
 const BANDS = PROJECTS.filter((p) => p.tagline);
-const kit = PROJECTS.find((p) => p.id === "kipitidy")!;
+const LINES = PROJECTS.filter((p) => !p.tagline);
 
 function Links({ project: p, first }: { project: Project; first?: string }) {
   return (
@@ -119,14 +119,16 @@ export default function Home() {
           {BANDS.map((p, i) => (
             <App key={p.id} project={p} flip={i % 2 === 1} />
           ))}
-          <article id={kit.id} className="kit" style={{ "--dot": colorOf(kit.slot) } as CSSProperties}>
-            <ProjectLogo id={kit.id} color={colorOf(kit.slot)} size={48} />
-            <div>
-              <h3>{kit.name}</h3>
-              <p>{kit.description}</p>
-            </div>
-            <Links project={kit} />
-          </article>
+          {LINES.map((p) => (
+            <article key={p.id} id={p.id} className="kit" style={{ "--dot": colorOf(p.slot) } as CSSProperties}>
+              <ProjectLogo id={p.id} color={colorOf(p.slot)} size={48} />
+              <div>
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+              </div>
+              <Links project={p} />
+            </article>
+          ))}
         </section>
       </main>
 

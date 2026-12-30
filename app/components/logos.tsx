@@ -98,6 +98,16 @@ const LOGOS: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
+  // The app icon from kipitdocs's web/public/icon.svg: a page.
+  kipitdocs: (
+    <>
+      <rect x="1" y="1" width="24" height="24" rx="5" fill="#141a3a" />
+      <g fill="none" stroke="#7d91ff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10 11H6.7a1.2 1.2 0 0 0-1.2 1.2v7.1a1.2 1.2 0 0 0 1.2 1.2h5.4a1.2 1.2 0 0 0 1.2-1.2v-5zM10 11v3.3h3.3" />
+        <path d="M8 17.4h2.8" stroke="#4f6bff" />
+      </g>
+    </>
+  ),
   kipitidy: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#1a1530" />

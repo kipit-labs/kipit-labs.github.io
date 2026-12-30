@@ -109,6 +109,14 @@ export const PROJECTS: Project[] = [
       "Self-hosted money tracker: expenses and income, monthly budgets, bank CSV import, and spaces shared with friends that work out who owes whom. PWA, one Go binary with SQLite.",
     links: [website("kipitspend"), repo("kipitspend"), releases("kipitspend")],
   },
+  {
+    id: "kipitdocs",
+    name: "kipitdocs",
+    slot: 8,
+    description:
+      "Self-hosted documents in the spirit of Paperless: scans and photos read on your server, found by any word in them, with automatic tags. PWA, one Go binary with SQLite.",
+    links: [repo("kipitdocs")],
+  },
 ];
 
 // A project added with a taken or missing slot fails the build instead of hiding another one.
