@@ -112,10 +112,11 @@ export const PROJECTS: Project[] = [
   {
     id: "kipitdocs",
     name: "kipitdocs",
+    tagline: "One word is enough to find it.",
     slot: 8,
     description:
       "Self-hosted documents in the spirit of Paperless: scans and photos read on your server, found by any word in them, with automatic tags. PWA, one Go binary with SQLite.",
-    links: [repo("kipitdocs")],
+    links: [website("kipitdocs"), repo("kipitdocs")],
   },
 ];
 
