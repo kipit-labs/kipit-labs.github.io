@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
     slot: 8,
     description:
       "Self-hosted documents in the spirit of Paperless: scans and photos read on your server, found by any word in them, with automatic tags. PWA, one Go binary with SQLite.",
-    links: [website("kipitdocs"), repo("kipitdocs")],
+    links: [website("kipitdocs"), repo("kipitdocs"), releases("kipitdocs")],
   },
 ];
 
