@@ -29,6 +29,7 @@ export type Project = {
 };
 
 const website = (id: string) => ({ label: "Website", href: `https://kipit-labs.github.io/${id}/` });
+const demo = (id: string) => ({ label: "Try the demo", href: `https://kipit-labs.github.io/${id}/demo/` });
 const releases = (id: string) => ({ label: "Releases", href: `https://github.com/kipit-labs/${id}/releases` });
 const repo = (id: string) => ({ label: "Source code", href: `https://github.com/kipit-labs/${id}` });
 
@@ -40,12 +41,7 @@ export const PROJECTS: Project[] = [
     slot: 3,
     description:
       "Self-hosted PaaS for Docker apps and databases: automatic HTTPS, verified backups, zero-downtime deploys, Cloudflare DNS and tunnels, AI agents over MCP. One Go binary with a small footprint.",
-    links: [
-      website("kipitiny"),
-      { label: "Live demo", href: "https://kipit-labs.github.io/kipitiny/demo" },
-      repo("kipitiny"),
-      releases("kipitiny"),
-    ],
+    links: [website("kipitiny"), demo("kipitiny"), repo("kipitiny"), releases("kipitiny")],
   },
   {
     id: "kipitrek",
@@ -54,7 +50,7 @@ export const PROJECTS: Project[] = [
     slot: 4,
     description:
       "Self-hosted hiking map: import the GPX files from your watch or phone, see every hike on one map, and open one to see how the climb went. Go and PostGIS, React and MapLibre.",
-    links: [website("kipitrek"), repo("kipitrek"), releases("kipitrek")],
+    links: [website("kipitrek"), demo("kipitrek"), repo("kipitrek"), releases("kipitrek")],
   },
   {
     id: "kipitfit",
@@ -63,7 +59,7 @@ export const PROJECTS: Project[] = [
     slot: 2,
     description:
       "Self-hosted workout tracker in the spirit of Hevy: routines, live set logging with a rest timer, records and progress, a friends' feed. PWA, one Go binary with SQLite.",
-    links: [website("kipitfit"), repo("kipitfit"), releases("kipitfit")],
+    links: [website("kipitfit"), demo("kipitfit"), repo("kipitfit"), releases("kipitfit")],
   },
   {
     id: "kipitidy",
@@ -80,7 +76,7 @@ export const PROJECTS: Project[] = [
     slot: 0,
     description:
       "One sign-in for the apps you host: an OpenID Connect provider with passkeys, plus the profiles and friends the kipit apps share. One Go binary with SQLite.",
-    links: [website("kipitid"), repo("kipitid"), releases("kipitid")],
+    links: [website("kipitid"), demo("kipitid"), repo("kipitid"), releases("kipitid")],
   },
   {
     id: "kipitchat",
@@ -89,7 +85,7 @@ export const PROJECTS: Project[] = [
     slot: 7,
     description:
       "Self-hosted chat for communities, in the spirit of Discord: text and voice channels, mentions pushed to your phone. PWA, one Go binary with SQLite, low on RAM.",
-    links: [website("kipitchat"), repo("kipitchat"), releases("kipitchat")],
+    links: [website("kipitchat"), demo("kipitchat"), repo("kipitchat"), releases("kipitchat")],
   },
   {
     id: "kipitshare",
@@ -98,7 +94,7 @@ export const PROJECTS: Project[] = [
     slot: 5,
     description:
       "Self-hosted sharing of big files with people who have no account: a link and a password, a few downloads before a date. Resumable uploads, one Go binary with SQLite.",
-    links: [website("kipitshare"), repo("kipitshare"), releases("kipitshare")],
+    links: [website("kipitshare"), demo("kipitshare"), repo("kipitshare"), releases("kipitshare")],
   },
   {
     id: "kipitspend",
@@ -107,7 +103,7 @@ export const PROJECTS: Project[] = [
     slot: 6,
     description:
       "Self-hosted money tracker: expenses and income, monthly budgets, bank CSV import, and spaces shared with friends that work out who owes whom. PWA, one Go binary with SQLite.",
-    links: [website("kipitspend"), repo("kipitspend"), releases("kipitspend")],
+    links: [website("kipitspend"), demo("kipitspend"), repo("kipitspend"), releases("kipitspend")],
   },
   {
     id: "kipitdocs",
@@ -116,7 +112,7 @@ export const PROJECTS: Project[] = [
     slot: 8,
     description:
       "Self-hosted documents in the spirit of Paperless: scans and photos read on your server, found by any word in them, with automatic tags. PWA, one Go binary with SQLite.",
-    links: [website("kipitdocs"), repo("kipitdocs"), releases("kipitdocs")],
+    links: [website("kipitdocs"), demo("kipitdocs"), repo("kipitdocs"), releases("kipitdocs")],
   },
 ];
 
