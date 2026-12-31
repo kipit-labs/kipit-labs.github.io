@@ -38,7 +38,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const notFound = isRouteErrorResponse(error) && error.status === 404;
   return (
     <main className="wrap error-page">
-      <title>{notFound ? "Page not found · kipit labs" : "Error · kipit labs"}</title>
+      <title>{notFound ? "Page not found" : "Error"}</title>
       <meta name="robots" content="noindex" />
       <h1>{notFound ? "This page doesn't exist." : "Something went wrong."}</h1>
       <p>
