@@ -108,6 +108,17 @@ const LOGOS: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
+  // The app icon from kipitogether's web/public/icon.svg: a calendar with one day marked.
+  kipitogether: (
+    <>
+      <rect x="1" y="1" width="24" height="24" rx="5" fill="#26262b" />
+      <g fill="none" stroke="#e5e5ea" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="5.5" y="10.5" width="10" height="10" rx="1.6" />
+        <path d="M8.3 9v3M12.7 9v3" />
+      </g>
+      <circle cx="12.4" cy="17.2" r="1.4" fill="#e5e5ea" />
+    </>
+  ),
   kipitidy: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#1a1530" />
