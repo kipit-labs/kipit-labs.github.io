@@ -7,7 +7,7 @@ import type { Route } from "./+types/home";
 
 export const meta: Route.MetaFunction = () => [
   ...seo({
-    title: `kipit labs · self-hosted tools: ${PROJECTS.map((p) => p.name).join(", ")}`,
+    title: `kipit labs, self-hosted tools: ${PROJECTS.map((p) => p.name).join(", ")}`,
     description: DESCRIPTION,
     path: "/",
   }),
@@ -133,7 +133,7 @@ export default function Home() {
       </main>
 
       <footer>
-        <span>kipit labs · MIT licensed</span>
+        <span>kipit labs&emsp;MIT licensed</span>
         <a href={GITHUB}>github.com/kipit-labs</a>
       </footer>
     </div>
