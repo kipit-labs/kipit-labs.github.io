@@ -115,13 +115,13 @@ export const PROJECTS: Project[] = [
     links: [website("kipitdocs"), demo("kipitdocs"), repo("kipitdocs"), releases("kipitdocs")],
   },
   {
-    id: "kipitogether",
-    name: "kipitogether",
+    id: "kipitrip",
+    name: "kipitrip",
     tagline: "Keep the trip together.",
     slot: 9,
     description:
       "Self-hosted trip planner for friends: polls to find the dates, a day-by-day plan, ideas to vote on, to-dos, and what is next once you are there. PWA, one Go binary with SQLite.",
-    links: [website("kipitogether"), demo("kipitogether"), repo("kipitogether"), releases("kipitogether")],
+    links: [website("kipitrip"), demo("kipitrip"), repo("kipitrip"), releases("kipitrip")],
   },
 ];
 
