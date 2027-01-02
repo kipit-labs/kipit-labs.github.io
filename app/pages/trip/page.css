@@ -1,0 +1,78 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../*.tsx";
+
+@theme inline {
+  --font-sans: "Geist Variable", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-on-field-soft: var(--on-field-soft);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-good: var(--good);
+  --color-on-good: var(--on-good);
+  --color-doubt: #fbbf24;
+}
+
+/* The field is kipitrip's light grey; by night, its icon's near black. */
+:root {
+  color-scheme: light dark;
+  --page: #fafafb;
+  --card: #ffffff;
+  --ink: #1c1c21;
+  --soft: #5a5a65;
+  --line: #dfdfe5;
+  --field: #e5e5ea;
+  --on-field: #1c1c21;
+  --on-field-soft: #45454f;
+  --action: #1c1c21;
+  --on-action: #ffffff;
+  --good: #0f7a55;
+  --on-good: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e0e10;
+    --card: #19191d;
+    --ink: #f1f1f4;
+    --soft: #a7a7b2;
+    --line: #303037;
+    --field: #26262b;
+    --on-field: #f1f1f4;
+    --on-field-soft: #c4c4cd;
+    --action: #e5e5ea;
+    --on-action: #1c1c21;
+    --good: #34d399;
+    --on-good: #0e0e10;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--field);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+/* The one moment of motion: the answers come in, one after the other; --n is the answer's turn. */
+.answered {
+  animation: answered 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) calc(0.4s + var(--n) * 0.12s) backwards;
+}
+@keyframes answered {
+  from { opacity: 0; transform: scale(0.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .answered {
+    animation: none;
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "title": "Trip: plan a trip with friends in one place",
+  "description": "Find the dates, plan the days, share out the to-dos and see what is next once you are there. On your own server.",
+  "hero": {
+    "title": "Keep the trip together.",
+    "text": "The dates, the plan, the ideas and who does what, in one place for everyone who comes. It runs on your own server."
+  },
+  "poll": {
+    "alt": "A date poll: four friends answered for three weekends, and all four can make the last one",
+    "question": "Which weekend?",
+    "choose": "Choose",
+    "friends": [
+      "Alex",
+      "Léa",
+      "Tom",
+      "Inès"
+    ],
+    "dates": [
+      {
+        "when": "28 to 30 May",
+        "count": "2 of 4 yes",
+        "answers": "ynyn",
+        "best": false
+      },
+      {
+        "when": "4 to 6 June",
+        "count": "2 of 4 yes",
+        "answers": "yymn",
+        "best": false
+      },
+      {
+        "when": "11 to 13 June",
+        "count": "4 of 4 yes",
+        "answers": "yyyy",
+        "best": true
+      }
+    ]
+  },
+  "day": {
+    "title": "On the day, just look",
+    "text": "Today shows what is on now and what comes next, with the place a tap away on a map. The times are the ones there, whatever your phone says.",
+    "offline": "Who is on the bus, where to meet, when to be up: nobody has to ask twice.",
+    "alt": "Saturday’s plan at midday: the bus is done, the hike is on now, the picnic and the hut come next",
+    "date": "Saturday 12 June",
+    "of": "Day 2 of 3",
+    "now": "Now",
+    "list": [
+      {
+        "time": "7:30",
+        "what": "Bus to the trailhead",
+        "note": "Stop: Place du Marché"
+      },
+      {
+        "time": "9:00",
+        "what": "Hike to Lac du Merle",
+        "note": "14.2 km, 1,050 m up"
+      },
+      {
+        "time": "13:00",
+        "what": "Picnic at the lake",
+        "note": "Léa brings the cheese"
+      },
+      {
+        "time": "17:00",
+        "what": "Refuge du Merle",
+        "note": "Dinner at 19:00"
+      }
+    ]
+  },
+  "ideas": {
+    "title": "From “we could” to “on Saturday”",
+    "text": "Anyone adds an idea, everyone says which they want. Drag the good ones onto a day; on a phone, one tap does it.",
+    "move": "The dates move? Each day keeps its plan: day two stays day two.",
+    "alt": "The idea “Swim in the lake”, wanted by three of four, is dragged onto Saturday between the hike and the hut",
+    "name": "Ideas",
+    "day": "Sat 12 June",
+    "before": "Hike to Lac du Merle",
+    "dragged": "Swim in the lake",
+    "after": "Refuge du Merle",
+    "list": [
+      {
+        "what": "Visit the cheese farm",
+        "votes": "2 of 4"
+      },
+      {
+        "what": "Stop at the old mill",
+        "votes": "1 of 4"
+      }
+    ]
+  },
+  "todos": {
+    "title": "Nobody forgets the gas canister",
+    "text": "Each to-do has a person and a date. Yours come first when you open the trip, and you get a reminder the day before. A packing list says who brings the tent, and what isn’t in your bag yet.",
+    "tell": "Changed the time of the train? One tick tells the others. Nothing else you edit makes their phones ring.",
+    "alt": "The to-dos of the trip: two done, three left, each with a person and a date",
+    "name": "To-dos",
+    "count": "2 of 5 done",
+    "list": [
+      {
+        "what": "Book the hut",
+        "who": "Léa",
+        "by": "",
+        "done": true
+      },
+      {
+        "what": "Buy the train tickets",
+        "who": "Alex",
+        "by": "",
+        "done": true
+      },
+      {
+        "what": "Buy a gas canister",
+        "who": "Tom",
+        "by": "9 June",
+        "done": false
+      },
+      {
+        "what": "Check the bus times",
+        "who": "Alex",
+        "by": "10 June",
+        "done": false
+      },
+      {
+        "what": "Bring the first-aid kit",
+        "who": "Inès",
+        "by": "11 June",
+        "done": false
+      }
+    ]
+  },
+  "details": {
+    "title": "Also in the bag",
+    "list": [
+      {
+        "term": "In your own calendar",
+        "text": "A secret link puts your trips in Google Calendar, Apple Calendar or any other that follows links."
+      },
+      {
+        "term": "Questions",
+        "text": "“Up at 5:00 for the sunrise?” “Which hut?” Yes or no, or all the choices that suit you, who hasn’t answered, and a nudge once a day at most."
+      },
+      {
+        "term": "Friends and guests",
+        "text": "Your friends in kipit come along, to change the plan or only to look. Someone without an account gets a link of their own, to see it and vote."
+      },
+      {
+        "term": "Only your group",
+        "text": "A trip is seen by the people on it. No page of the app shows it to an admin."
+      },
+      {
+        "term": "Small",
+        "text": "One database file. Copy the folder and it is backed up."
+      },
+      {
+        "term": "Phone and computer",
+        "text": "Install it from the browser on either. It follows your light or dark theme, in English or French."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Where to next?",
+    "text": "Trip is one part of kipit. It runs on your own server, with only the apps you want."
+  }
+}

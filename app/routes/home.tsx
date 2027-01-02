@@ -1,16 +1,13 @@
 import type { CSSProperties } from "react";
-import { KMark } from "~/components/KMark";
-import { LabLogo, ProjectLogo } from "~/components/logos";
-import { PROJECTS, colorOf, type Project } from "~/lib/projects";
-import { DESCRIPTION, GITHUB, SITE_URL, seo } from "~/lib/site";
+import { AppLogo, LabLogo } from "~/components/logos";
+import { Picker } from "~/components/Picker";
+import { APPS, appOf, DEMO, dotOf, KIPIT, MENU, OWN, pageOf, STORY } from "~/lib/apps";
+import { DESCRIPTION, GITHUB, SITE_URL, TITLE, seo } from "~/lib/site";
 import type { Route } from "./+types/home";
+import "~/styles/site.css";
 
 export const meta: Route.MetaFunction = () => [
-  ...seo({
-    title: `kipit labs, self-hosted tools: ${PROJECTS.map((p) => p.name).join(", ")}`,
-    description: DESCRIPTION,
-    path: "/",
-  }),
+  ...seo({ title: TITLE, description: DESCRIPTION, path: "/" }),
   {
     "script:ld+json": {
       "@context": "https://schema.org",
@@ -21,59 +18,53 @@ export const meta: Route.MetaFunction = () => [
           name: "kipit labs",
           url: `${SITE_URL}/`,
           logo: `${SITE_URL}/logo.png`,
-          description: DESCRIPTION,
           sameAs: [GITHUB],
         },
-        { "@type": "WebSite", name: "kipit labs", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#org` } },
-        ...PROJECTS.map((p) => ({
-          "@type": "SoftwareSourceCode",
-          name: p.name,
-          description: p.description,
-          codeRepository: `${GITHUB}/${p.id}`,
-          url: p.links[0].href,
+        { "@type": "WebSite", name: "kipit", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#org` } },
+        {
+          "@type": "SoftwareApplication",
+          name: "kipit",
+          description: DESCRIPTION,
+          url: `${SITE_URL}/`,
+          applicationCategory: "LifestyleApplication",
+          operatingSystem: "Linux, Docker",
+          featureList: APPS.map((a) => `${a.name}: ${a.text}`),
+          offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
           license: "https://opensource.org/licenses/MIT",
           author: { "@id": `${SITE_URL}/#org` },
-        })),
+        },
       ],
     },
   },
 ];
 
-/** Every project with a website gets a band, in PROJECTS' order; those with none, a line at the end. */
-const BANDS = PROJECTS.filter((p) => p.tagline);
-const LINES = PROJECTS.filter((p) => !p.tagline);
-
-function Links({ project: p, first }: { project: Project; first?: string }) {
+/** A picture of kipit, as light or dark as the page. */
+function Picture({ name, alt, width, height, className, eager }: { name: string; alt: string; width: number; height: number; className?: string; eager?: boolean }) {
   return (
-    <div className="links">
-      {p.links.map((l, i) => (
-        <a key={l.href} href={l.href} className={i === 0 ? first : undefined}>
-          {l.label}
-          <span className="sr-only"> of {p.name}</span>
-        </a>
-      ))}
-    </div>
+    <picture className={className}>
+      <source srcSet={`/kipit/dark-${name}.webp`} media="(prefers-color-scheme: dark)" />
+      <img src={`/kipit/light-${name}.webp`} alt={alt} width={width} height={height} loading={eager ? undefined : "lazy"} decoding="async" />
+    </picture>
   );
 }
 
-/** An app: its website's top as a picture, its headline, and the way there; flip puts the picture on the right. */
-function App({ project: p, flip }: { project: Project; flip: boolean }) {
+function Actions() {
   return (
-    <article id={p.id} className={flip ? "app flip" : "app"} style={{ "--dot": colorOf(p.slot) } as CSSProperties}>
-      {/* The Website link below says the same to screen readers and keyboards. */}
-      <a className="shot" href={p.links[0].href} tabIndex={-1} aria-hidden="true">
-        <img src={`/apps/${p.id}.webp`} alt="" width={1200} height={630} loading="lazy" decoding="async" />
+    <div className="go">
+      {DEMO && (
+        <a className="button main" href={DEMO}>
+          Try the demo
+        </a>
+      )}
+      <a className={DEMO ? "button" : "button main"} href={`${KIPIT}#readme`}>
+        Install it
       </a>
-      <div className="app-text">
-        <div className="app-name">
-          <ProjectLogo id={p.id} color={colorOf(p.slot)} size={40} />
-          <h3>{p.name}</h3>
-        </div>
-        <p className="tagline">{p.tagline}</p>
-        <p>{p.description}</p>
-        <Links project={p} first="go" />
-      </div>
-    </article>
+      {!DEMO && (
+        <a className="button" href="#story">
+          See how it works
+        </a>
+      )}
+    </div>
   );
 }
 
@@ -81,59 +72,104 @@ export default function Home() {
   return (
     <div className="wrap">
       <header className="top">
-        <a className="brand" href="/" aria-label="kipit labs home">
-          <LabLogo />
-          kipit labs
+        <a className="brand" href="/" aria-label="kipit home">
+          <LabLogo size={34} />
+          kipit
         </a>
         <nav aria-label="Main">
-          <a href="#apps">Projects</a>
+          <a href="#story">How it works</a>
+          <a href="#apps">Apps</a>
+          <a href="#yours">Yours</a>
           <a href={GITHUB}>GitHub</a>
         </nav>
       </header>
 
       <main>
         <section className="hero">
-          <div className="hero-text">
-            <p className="eyebrow">Open source, self-hosted</p>
-            {/* The GitHub organization's description (DESCRIPTION), split into a title and a line. */}
-            <h1>
-              <span className="sr-only">kipit labs: </span>Keep it simple.
-            </h1>
-            <p className="lede">Self-made tools I use every day, shared in case you need them too.</p>
-            <nav className="chips" aria-label="Projects">
-              {PROJECTS.map((p) => (
-                <a key={p.id} href={`#${p.id}`} style={{ "--dot": colorOf(p.slot) } as CSSProperties}>
-                  <ProjectLogo id={p.id} color={colorOf(p.slot)} size={40} />
-                  {p.name}
-                </a>
-              ))}
-            </nav>
+          <h1>One app for your friends.</h1>
+          <div>
+            <p>Chat, trips, shared money, papers, hikes, workouts and big files. On your own server, with only the apps you want.</p>
+            <Actions />
           </div>
-          <KMark />
+        </section>
+        <div className="stage">
+          <Picture className="big" name="hero" width={1920} height={1200} eager alt="A trip in kipit: the plan, a vote and the shared costs on one page" />
+          <Picture className="phone" name="phone" width={780} height={1600} eager alt="The same group's chat on a phone" />
+        </div>
+
+        <section id="story" className="section" aria-labelledby="story-title">
+          <h2 id="story-title">One weekend, start to finish</h2>
+          <p className="lead">Three friends, one hut in the mountains. You make the group once, and every app has it.</p>
+          <ol className="story">
+            {STORY.map((s) => (
+              <li key={s.app} style={{ "--dot": dotOf(s.app) } as CSSProperties}>
+                <div className="say">
+                  <a className="in" href={pageOf(s.app)}>
+                    <AppLogo id={s.app} size={28} />
+                    {appOf(s.app).name}
+                  </a>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+                <Picture className={`pic ${s.picture}`} name={s.picture} width={s.width} height={s.height} alt={s.alt} />
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section id="apps" className="group" aria-labelledby="apps-title">
-          <h2 id="apps-title" className="sr-only">
-            Projects
-          </h2>
-          {BANDS.map((p, i) => (
-            <App key={p.id} project={p} flip={i % 2 === 1} />
-          ))}
-          {LINES.map((p) => (
-            <article key={p.id} id={p.id} className="kit" style={{ "--dot": colorOf(p.slot) } as CSSProperties}>
-              <ProjectLogo id={p.id} color={colorOf(p.slot)} size={48} />
-              <div>
-                <h3>{p.name}</h3>
-                <p>{p.description}</p>
-              </div>
-              <Links project={p} />
-            </article>
-          ))}
+        <section id="apps" className="section" aria-labelledby="apps-title">
+          <h2 id="apps-title">Take only what you need</h2>
+          <p className="lead">Each app is its own small server. Leave one out and it isn’t in the menu. Add it later, and it starts working with the others.</p>
+          <Picker />
+          <nav className="each" aria-label="A page for each app">
+            <span>See each one:</span>
+            {MENU.map((id) => (
+              <a key={id} href={pageOf(id)}>
+                <AppLogo id={id} size={26} />
+                {appOf(id).name}
+              </a>
+            ))}
+          </nav>
         </section>
+
+        <section id="yours" className="section" aria-labelledby="yours-title">
+          <h2 id="yours-title">Yours, not rented</h2>
+          <ul className="own">
+            {OWN.map(([title, text]) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="try">
+          <div>
+            <h2>{DEMO ? "Look around first" : "Ready when you are"}</h2>
+            <p>
+              {DEMO
+                ? "The demo opens in your browser with made-up friends. No account, and nothing you do there is kept."
+                : "Start with one app and two friends. The rest can come later, and everything you put in stays with you."}
+            </p>
+            <Actions />
+          </div>
+          <LabLogo size={210} />
+        </section>
+
+        <p className="also">
+          <span>Also from kipit labs:</span>
+          <span>
+            <a href={`${SITE_URL}/kipitiny/`}>kipitiny</a> runs all this, and your other apps, on one server.
+          </span>
+          <span>
+            <a href={`${GITHUB}/kipitidy`}>kipitidy</a> is the UI kit.
+          </span>
+        </p>
       </main>
 
       <footer>
-        <span>kipit labs&emsp;MIT licensed</span>
+        <span>kipit labs, MIT licensed</span>
         <a href={GITHUB}>github.com/kipit-labs</a>
       </footer>
     </div>

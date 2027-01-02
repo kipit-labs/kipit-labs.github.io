@@ -1,0 +1,9 @@
+/* The kit's critters turn dark with the `.dark` class; this page follows the system without one. */
+@media (prefers-color-scheme: dark) {
+  .critter {
+    --critter-skin: var(--critter);
+  }
+  .critter-tile {
+    fill: color-mix(in srgb, var(--critter) 17%, #101014);
+  }
+}

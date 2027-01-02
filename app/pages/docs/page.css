@@ -1,0 +1,105 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../*.tsx";
+
+@theme inline {
+  --font-sans: "Geist Variable", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-paper: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-on-field-soft: var(--on-field-soft);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-paper: #fffdf7;
+  --color-on-paper: #23264a;
+  --color-on-paper-soft: #5e6180;
+  --color-marker: #ffe45c;
+}
+
+/* The field is kipitdocs's blue, a touch deeper so white text on it reads (5:1). Papers stay paper by night. */
+:root {
+  color-scheme: light dark;
+  --page: #fafbff;
+  --card: #ffffff;
+  --ink: #141a3a;
+  --soft: #4d5578;
+  --line: #dde2f4;
+  --field: #4460f5;
+  --on-field: #ffffff;
+  --on-field-soft: #ffffff;
+  --action: #141a3a;
+  --on-action: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0c0f20;
+    --card: #14182e;
+    --ink: #eceffc;
+    --soft: #a6aece;
+    --line: #2a3052;
+    --field: #1a2250;
+    --on-field: #a9b7ff;
+    --on-field-soft: #cdd5fb;
+    --action: #a9b7ff;
+    --on-action: #141a3a;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--field);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+/* A sheet with its corner turned down, as on the icon. */
+.paper {
+  --fold: 1.75rem;
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+}
+.paper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--fold);
+  height: var(--fold);
+  background: #d9dcf0;
+  border-bottom-left-radius: 0.375rem;
+}
+/* The clip would cut a shadow of the sheet's own. */
+.lift {
+  filter: drop-shadow(0 10px 18px rgb(10 14 45 / 0.28));
+}
+
+/* The one moment of motion: the word is typed, then a marker goes over it on each paper; --n is the paper's place. */
+.typed {
+  clip-path: inset(0 0 0 0);
+  animation: typed 0.9s steps(9) 0.4s backwards;
+}
+@keyframes typed {
+  from { clip-path: inset(0 100% 0 0); }
+}
+.marked {
+  background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 60% / 100% 84%;
+  animation: marked 0.4s ease-out calc(1.4s + var(--n) * 0.3s) backwards;
+}
+@keyframes marked {
+  from { background-size: 0 84%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typed, .marked {
+    animation: none;
+  }
+}

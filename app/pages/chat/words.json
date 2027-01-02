@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "title": "Type it, or come and say it.",
+    "text": "Chat gives each of your groups its text and voice channels. It runs in the browser and installs on phones and computers.",
+    "alt": "A community called Tuesday Film Club. In the text channel this-tuesday, Inès, Théo, Mei and Karim plan a screening while Inès, Théo and Karim join the voice channel Foyer."
+  },
+  "club": {
+    "name": "Tuesday Film Club",
+    "general": "general",
+    "tuesday": "this-tuesday",
+    "snacks": "snacks",
+    "foyer": "Foyer",
+    "booth": "Projection booth",
+    "vote": "Votes are in: **Playtime** wins, 4 to 2",
+    "doors": "Finally! Doors at `7:45`, film at `8:15`?",
+    "cable": "Yes. @Karim can you bring the HDMI cable this time?",
+    "bag": "Already in my bag. Come to the Foyer, we're picking the next one"
+  },
+  "voice": {
+    "title": "Drop into voice, no calling around",
+    "join": "Click a voice channel and you're in. The people already there show under its name, and a green halo shows who is talking. A channel holds up to 25 people.",
+    "controls": "Mute yourself, turn the sound off, or switch to push-to-talk. Test your microphone first if you like, and hear yourself.",
+    "alt": "The voice channel Foyer with three people in it: Inès is talking, Théo is muted, Karim is listening. Below are the mute, deafen, leave and push-to-talk buttons."
+  },
+  "notify": {
+    "title": "Decide what is worth a buzz",
+    "levels": "You're notified when someone mentions you. Make a group or a single channel louder with all messages, or quieter with nothing at all.",
+    "unreads": "Unread channels stand out in the list and mentions are counted. Read them in one tab and they're read in the others.",
+    "alt": "A notification from Mei in this-tuesday, above three channels and their levels: all messages for this-tuesday, only mentions for general, nothing for snacks.",
+    "push": "Mei in #this-tuesday, Tuesday Film Club"
+  },
+  "invite": {
+    "title": "No link to send around",
+    "link": "Your groups in kipit are your groups here. Add a friend to one, and they’re in its channels, its trips and its shared costs.",
+    "roles": "Need a smaller room? Make a channel private and pick who sees it.",
+    "alt": "The six members of Tuesday Film Club: Inès is the owner, Karim an editor."
+  },
+  "details": {
+    "title": "What else it does",
+    "messages": {
+      "term": "Messages",
+      "text": "Bold, italics, links and code blocks. Reply to a message, fix a typo in yours, or delete it for everyone."
+    },
+    "install": {
+      "term": "On your home screen",
+      "text": "Install it from the browser, on a phone or a computer. What is for you rings there too."
+    },
+    "friends": {
+      "term": "Private messages",
+      "text": "Friends write to and call each other, outside any group."
+    },
+    "server": {
+      "term": "Your own server",
+      "text": "Your messages stay on it. kipit is open source, under the MIT license."
+    }
+  },
+  "closing": {
+    "title": "Your turn to talk.",
+    "text": "Chat is one part of kipit. It runs on your own server, with only the apps you want."
+  },
+  "title": "Chat: talk with your friends, out loud too",
+  "description": "Text and voice channels for every group of friends, private messages and calls, on your own server.",
+  "app": {
+    "community": {
+      "textChannels": "Text channels",
+      "voiceChannels": "Voice channels"
+    },
+    "voice": {
+      "ptt": "Push to talk",
+      "inChannel_one": "{{count}} person in the channel",
+      "inChannel_other": "{{count}} people in the channel"
+    },
+    "roles": {
+      "owner": "Owner",
+      "editor": "Editor"
+    },
+    "invite": {
+      "members_one": "{{count}} member",
+      "members_other": "{{count}} members"
+    },
+    "messages": {
+      "composer": "Message #{{channel}}",
+      "typing_one": "{{names}} is typing…",
+      "typing_other": "{{names}} are typing…"
+    },
+    "notify": {
+      "all": "All messages",
+      "mentions": "Only mentions",
+      "none": "Nothing"
+    }
+  }
+}

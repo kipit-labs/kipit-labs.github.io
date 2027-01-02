@@ -1,46 +1,29 @@
 <!doctype html>
-<!-- The social card (public/og.png), 1200×630: rendered by scripts/images.mjs. -->
+<!-- The social card (public/og.png), 1200×630: the page's hero, rendered by scripts/images.mjs. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <style>
 @font-face { font-family: Bricolage; src: url(../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2); font-weight: 200 800; }
 @font-face { font-family: Geist; src: url(../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2); font-weight: 100 900; }
-html, body { margin: 0; width: 1200px; height: 630px; background: #16161a; color: #f2f2f4; font-family: Geist, sans-serif; }
-body { display: flex; align-items: center; gap: 88px; padding: 0 96px; box-sizing: border-box; }
-.k { display: grid; grid-template-columns: repeat(4, 56px); grid-auto-rows: 56px; gap: 14px; place-items: center; }
-.k span { width: 48px; height: 48px; border-radius: 50%; }
-.k i { display: block; }
-h1 { margin: 0 0 24px; font: 750 104px/0.95 Bricolage; letter-spacing: -0.04em; }
-p { margin: 0 0 40px; font-size: 30px; line-height: 1.4; color: #b4b4bd; max-width: 26ch; }
-ul { display: flex; flex-wrap: wrap; gap: 16px 28px; margin: 0; padding: 0; list-style: none; font-size: 24px; font-weight: 500; }
-li { display: flex; align-items: center; gap: 10px; }
-li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--c); }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #16161a; color: #f2f2f4; font-family: Geist, sans-serif; }
+body { position: relative; }
+.say { position: absolute; left: 64px; top: 0; bottom: 0; width: 440px; display: flex; flex-direction: column; justify-content: center; }
+.brand { display: flex; align-items: center; gap: 14px; font: 750 32px Bricolage; letter-spacing: -0.03em; }
+.brand img { width: 48px; }
+h1 { margin: 36px 0 24px; font: 780 84px/0.93 Bricolage; letter-spacing: -0.035em; }
+p { margin: 0; font-size: 24px; line-height: 1.4; color: #b4b4bd; }
+.big { position: absolute; left: 560px; top: 84px; width: 900px; border: 1px solid #2c2c33; border-radius: 14px; }
+.phone { position: absolute; right: 44px; bottom: -70px; width: 218px; border: 6px solid #3a3a42; border-radius: 28px; box-shadow: 0 30px 60px -10px rgb(0 0 0 / 0.7); }
 </style>
 </head>
 <body>
-<div class="k">
-<span style="background:#ff4fa3"></span><i></i><i></i><span style="background:#38bdf8"></span>
-<span style="background:#8b5cf6"></span><i></i><span style="background:#a3e635"></span><i></i>
-<span style="background:#3dd6b0"></span><span style="background:#ff9f1c"></span><i></i><i></i>
-<span style="background:#f5c518"></span><i></i><span style="background:#4f6bff"></span><i></i>
-<span style="background:#ff6b4a"></span><i></i><i></i><span style="background:#e5e5ea"></span>
-</div>
-<div>
-<h1>kipit labs</h1>
-<p>Self-made tools I use every day, shared in case you need them too.</p>
-<ul>
-<li style="--c:#f5c518">kipitiny</li>
-<li style="--c:#ff6b4a">kipitrek</li>
-<li style="--c:#3dd6b0">kipitfit</li>
-<li style="--c:#8b5cf6">kipitidy</li>
-<li style="--c:#ff4fa3">kipitid</li>
-<li style="--c:#ff9f1c">kipitchat</li>
-<li style="--c:#38bdf8">kipitshare</li>
-<li style="--c:#a3e635">kipitspend</li>
-<li style="--c:#4f6bff">kipitdocs</li>
-<li style="--c:#e5e5ea">kipitrip</li>
-</ul>
+<img class="big" src="../public/kipit/dark-hero.webp" alt="">
+<img class="phone" src="../public/kipit/dark-phone.webp" alt="">
+<div class="say">
+<div class="brand"><img src="../public/favicon.svg" alt="">kipit</div>
+<h1>One app for your friends.</h1>
+<p>Chat, trips, shared money, papers, hikes, workouts and big files. On your own server.</p>
 </div>
 </body>
 </html>

@@ -1,0 +1,108 @@
+{
+  "hero": {
+    "title": "Where the money went, and who owes whom.",
+    "text": "Note what you spend and what you earn. Share a trip or a flat with friends, and Spend works out who pays whom at the end."
+  },
+  "trip": {
+    "alt": "A shared trip: four expenses, where each person stands, and the two payments that settle it",
+    "name": "Lisbon",
+    "people": "Trip, 3 people",
+    "total": "Spent together",
+    "flat": "Flat, 3 nights",
+    "dinner": "Dinner in Alfama",
+    "train": "Train to Sintra",
+    "groceries": "Groceries",
+    "paid": "{{name}} paid",
+    "stand": "Where everyone stands",
+    "even": "To settle up",
+    "pays": "{{from}} pays {{to}}"
+  },
+  "split": {
+    "title": "Not everything splits evenly",
+    "parts": "Give each person a part: 3 for whoever has the big room, 2 for the other. An expense can also be for only some of you. People without an account join as guests, by name.",
+    "rules": "For the rest, write a rule with brackets, the way income tax works. Pick it when you add the expense and it does the sum.",
+    "rent": "Rent",
+    "rentParts": "by parts, {{a}} to {{b}}",
+    "dentist": "Dentist",
+    "dentistPaid": "Sam paid, Nora owes a share",
+    "rule": "50% up to {{limit}}, 100% above",
+    "ruleAlt": "The first {{limit}} is shared half and half; everything above it is Nora's",
+    "owes": "Nora owes",
+    "keeps": "Sam keeps"
+  },
+  "month": {
+    "title": "See the month before it ends",
+    "text": "Your personal group shows what came in, what went out and what is left, category by category. Set a limit on one category or on everything, and see what you can still spend.",
+    "private": "It is yours alone. No admin page lists or reads anyone's money.",
+    "food": "Food",
+    "groceries": "Groceries",
+    "transport": "Transport",
+    "housing": "Housing",
+    "bills": "Bills",
+    "leisure": "Leisure",
+    "name": "May 2026"
+  },
+  "bank": {
+    "title": "Bring your bank's file",
+    "text": "Drop in the CSV your bank exports. Tell Spend once which column is which, and it remembers for the next file.",
+    "again": "Lines you already imported are skipped. The others take the category you last gave the same note.",
+    "file": "The bank's file",
+    "result": "What Spend makes of it",
+    "csv": "Date;Label;Amount",
+    "bakery": "MILLET BAKERY",
+    "market": "COVERED MARKET",
+    "metro": "METRO 10 TICKETS",
+    "cinema": "LUX CINEMA"
+  },
+  "details": {
+    "title": "The rest of the ledger",
+    "recurring": {
+      "term": "Rent, salary, subscriptions",
+      "text": "Add them once with how often they come back. They are entered on their dates, and you can pause them."
+    },
+    "currency": {
+      "term": "Other currencies",
+      "text": "In your personal group, enter an amount in the currency you paid in: the day’s rate is filled in, and you can change it. Totals stay in your home currency."
+    },
+    "links": {
+      "term": "Links to read only",
+      "text": "Show a group to someone without an account. The link lasts from a day to a year, and you can revoke it."
+    },
+    "months": {
+      "term": "Month by month",
+      "text": "A flat or a couple settles each month on its own. A trip runs as one list from start to end."
+    },
+    "export": {
+      "term": "Your data, in a CSV",
+      "text": "Export every entry of your personal group, with its category, currency and rate, whenever you like."
+    },
+    "install": {
+      "term": "Phone and computer",
+      "text": "Install it from the browser on either. It follows your light or dark theme, in English or French."
+    }
+  },
+  "closing": {
+    "title": "Start with what you spent today.",
+    "text": "Spend is one part of kipit. It runs on your own server, with only the apps you want."
+  },
+  "title": "Spend: where the money went, and who owes whom",
+  "description": "Track what you spend and earn, set monthly budgets, import your bank's CSV, and share a trip or a flat with friends: Spend works out who owes whom.",
+  "app": {
+    "totals": {
+      "income": "Income",
+      "spent": "Spent"
+    },
+    "overview": {
+      "left": "Left"
+    },
+    "budgets": {
+      "overall": "All spending",
+      "of": "{{spent}} of {{limit}}",
+      "left": "{{amount}} left",
+      "over": "{{amount}} over"
+    },
+    "import": {
+      "duplicate": "Already there, skipped"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "hero": {
+    "title": "Every hike you've recorded, on one map.",
+    "text": "Import the GPX or FIT files from your watch or phone. Trek draws all your trails together, then lets you open any one to see how the climb really went."
+  },
+  "mapAlt": "Topographic map with five hiking tracks, one highlighted crossing the main summit",
+  "distance": "Distance",
+  "ascent": "Ascent",
+  "moving": "Moving",
+  "highest": "Highest point",
+  "movingTime": "Moving time",
+  "detail": {
+    "title": "Open a hike to see how it went",
+    "charts": "Elevation, speed, heart rate, cadence and temperature, charted along the trail from whatever your device recorded.",
+    "replay": "Drag across a chart to measure one climb. Press play to replay the hike on the map up to 600 times faster than real time."
+  },
+  "profileAlt": "Elevation and heart rate profile of a hike, with a climb selected",
+  "climb": "+{{gain}} in {{distance}}",
+  "season": {
+    "title": "Your season, month by month",
+    "summary": "12 hikes, 148 km",
+    "text": "The calendar lays your hikes out by day, so a busy June or a quiet winter is plain to see. Pick a day to open that hike."
+  },
+  "together": {
+    "title": "Share the trail with the people on it",
+    "tagged": "Tagged on this hike",
+    "taggedText": "It shows up on their map too.",
+    "who": "Who can see your hikes",
+    "private": "Only you, and the friends you tag on a hike.",
+    "friends": "Friends see your map, calendar and every hike.",
+    "public": "Anyone with your profile link, no account needed.",
+    "text": "Tag your friends on the hikes you did together. You choose who sees your hikes, and can change it any time."
+  },
+  "details": {
+    "title": "Straight from your watch",
+    "tracks": {
+      "term": "Tracks and routes",
+      "text": "GPX and FIT files from Garmin, Suunto, Coros, Strava exports and phone apps. Import many files at once."
+    },
+    "sensors": {
+      "term": "Sensor data",
+      "text": "Heart rate, cadence and temperature are read from Garmin track point extensions."
+    },
+    "original": {
+      "term": "Your original file",
+      "text": "Every upload is kept as is, so nothing your device recorded is lost."
+    },
+    "maps": {
+      "term": "Map backgrounds",
+      "text": "Streets, topographic or satellite, with 3D terrain when you want to see the relief."
+    }
+  },
+  "closing": {
+    "title": "Bring your tracks home.",
+    "text": "Trek is one part of kipit. Drop in your GPX or FIT files and watch the map fill up, on your own server."
+  },
+  "title": "Trek: all your hikes on one map",
+  "description": "Import GPX or FIT files from your watch or phone and see every hike on one map. Elevation, speed, heart rate and cadence charts, route replay, a hiking calendar and sharing with friends.",
+  "app": {
+    "settings": {
+      "visibilityLabel": "Who sees your hikes",
+      "visibilityUpdated": "Visibility updated",
+      "visibilityFailed": "Could not update visibility",
+      "exportDescription": "Download the original GPX files of all your hikes as a zip. Hikes you are tagged on stay with their owner.",
+      "exportButton": "Download",
+      "theme": "Theme",
+      "data": "Your data",
+      "language": "Language",
+      "private": "Private",
+      "friends": "Friends",
+      "public": "Public",
+      "exportHikes": "Your hikes"
+    },
+    "series": {
+      "elevation": "Elevation",
+      "speed": "Speed",
+      "heartRate": "Heart rate",
+      "cadence": "Cadence",
+      "temperature": "Temperature"
+    }
+  }
+}
