@@ -3,7 +3,7 @@ import { colorOf } from "./colours";
 /** kipit's source, and how to install it. */
 export const KIPIT = "https://github.com/kipit-labs/kipitworld";
 /** The demo's address; without one the page doesn't speak of it. */
-export const DEMO = "";
+export const DEMO = "https://kipit-labs.github.io/kipitworld/demo/";
 
 /** kipit's apps: slot is their colour's. on: picked when the page opens. */
 export const APPS = [
