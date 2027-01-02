@@ -101,8 +101,9 @@ svg { display: block; flex: none; }
 .also a { font-weight: 600; color: var(--ink); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 0 48px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--soft); }
 
-.error-page { padding-top: 120px; padding-bottom: 120px; }
-.error-page h1 { margin-bottom: 16px; font-size: 48px; font-weight: 740; }
+.each { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 28px; color: var(--soft); }
+.each a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; color: var(--ink); font-weight: 600; text-underline-offset: 4px; text-decoration: none; }
+.each a:hover, a.in:hover { text-decoration: underline; }
 
 @media (max-width: 860px) {
   .hero, .pick, .own, .try { grid-template-columns: minmax(0, 1fr); }

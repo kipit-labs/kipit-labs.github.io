@@ -18,8 +18,10 @@ pnpm build    # static site in build/client
 ## What is where
 
 - The words, the apps and what they do together: `app/lib/apps.ts`. The demo isn't spoken of until `DEMO` has its address.
+- Each app's page: `app/pages/<app>/`, its words in `words.json` and its colours in `page.css`. What they share is in `app/pages/shared.tsx`, what each does with the others in `app/pages/together.ts`.
+- The addresses the apps' own websites had lead to their pages: `scripts/moved.mjs`. It takes effect once Pages is off in the app's repository.
 - The pictures: `public/kipit/{light,dark}-<name>.webp`, real screens of kipit with made-up people, at 1280×800 (1.5×) and 390×800 (2×, the phone).
-- `public/og.png`, the social card, is the hero: run `pnpm images` (set `CHROME` to a Chrome or Chromium binary) after changing it.
+- `public/og.png` and `public/og/<app>.png`, the social cards, are the top of each page: run `pnpm images` with the built site served (set `CHROME` to a Chrome or Chromium binary) after changing it.
 
 The logo's K is ten dots, each its own colour, and each project takes one: `app/lib/colours.ts`.
 

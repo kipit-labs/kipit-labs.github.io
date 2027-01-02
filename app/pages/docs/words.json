@@ -1,0 +1,122 @@
+{
+  "title": "Docs: one word is enough to find it",
+  "description": "Keep your papers on your own server. Docs reads scans and photos, finds them by any word in them, and tags them for you.",
+  "hero": {
+    "title": "One word is enough to find it.",
+    "text": "Add a scan or a photo of a paper. Docs reads it on your server, and any word on it brings it back."
+  },
+  "search": {
+    "alt": "A search for “boiler” finds three papers, the word highlighted on each",
+    "query": "boiler",
+    "found": "3 documents",
+    "papers": [
+      {
+        "title": "Rental contract",
+        "date": "1 September 2025",
+        "before": "The tenant has the ",
+        "word": "boiler",
+        "after": " serviced once a year."
+      },
+      {
+        "title": "Home insurance",
+        "date": "3 September 2026",
+        "before": "Covers water damage, leaks from the ",
+        "word": "boiler",
+        "after": " included."
+      },
+      {
+        "title": "Martin Heating, invoice",
+        "date": "14 November 2026",
+        "before": "Yearly service of the ",
+        "word": "boiler",
+        "after": ", filter changed. Paid by card: €95.00"
+      }
+    ]
+  },
+  "read": {
+    "title": "A photo goes in, a document comes out",
+    "text": "Lay the paper on the table and take the picture. Docs reads the text, in English or French, and takes the title and the date from it.",
+    "yours": "Whatever it got wrong, you correct. A file you named yourself keeps its name.",
+    "alt": "A photo named IMG_20261114_183022.jpg becomes a document with a title, a date and a tag",
+    "added": "The photo you add",
+    "kept": "What Docs makes of it",
+    "from": "Northfield Water Company",
+    "about": "Invoice 48-120",
+    "date": "14 November 2026",
+    "tag": "Water"
+  },
+  "rules": {
+    "title": "Say once what goes where",
+    "text": "A paper with “water company” in it gets the tag Water. Write that rule once, and every new document is checked against it as it is read.",
+    "before": "A rule can go over the documents you already have too.",
+    "alt": "Three rules, each with the words to look for and the tag they give",
+    "words": "Words in the document",
+    "tag": "Tag",
+    "list": [
+      {
+        "words": "water company",
+        "tag": "Water"
+      },
+      {
+        "words": "payslip",
+        "tag": "Work"
+      },
+      {
+        "words": "laboratory",
+        "tag": "Health"
+      }
+    ]
+  },
+  "sort": {
+    "title": "The leftovers wait in one list",
+    "text": "What has no tag or no date goes to To sort. Open the first one, fill in what is missing, and the next one comes up.",
+    "nothing": "Everything else is already filed.",
+    "alt": "The To sort list: two documents, one without a tag, one without a tag or a date",
+    "name": "To sort",
+    "list": [
+      {
+        "title": "Payslip November",
+        "date": "30 November 2026"
+      },
+      {
+        "title": "Notes from the garage",
+        "date": ""
+      }
+    ],
+    "noTag": "No tag",
+    "noDate": "No date"
+  },
+  "details": {
+    "title": "Also in the drawer",
+    "list": [
+      {
+        "term": "Yours alone",
+        "text": "Each person sees their own documents, those a friend picks to share with them, and those of the groups they share. No page of the app shows them to an admin, and nothing is sent to another service to be read. An AI assistant sees yours only if you connect it yourself."
+      },
+      {
+        "term": "The original stays",
+        "text": "PDF, JPEG or PNG, up to 50 MB. The file is kept exactly as you gave it, to open or download."
+      },
+      {
+        "term": "No duplicates",
+        "text": "Add the same file a second time and Docs tells you it is already there."
+      },
+      {
+        "term": "A trash",
+        "text": "A deleted document can be restored for 30 days."
+      },
+      {
+        "term": "Easy to back up",
+        "text": "One database and one folder of files. Copy both and you have everything."
+      },
+      {
+        "term": "Phone and computer",
+        "text": "Install it from the browser on either. It follows your light or dark theme, in English or French."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Start with the paper on your desk.",
+    "text": "Docs is one part of kipit. It runs on your own server, with only the apps you want."
+  }
+}

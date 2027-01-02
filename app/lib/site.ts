@@ -8,9 +8,9 @@ export const DESCRIPTION =
   "Chat, trips, shared money, papers, hikes, workouts and big files in one self-hosted app. Install only the parts you want. Open source, MIT.";
 
 /** Title, description, canonical URL and social card tags for one page. */
-export function seo({ title, description, path }: { title: string; description: string; path: string }) {
+export function seo({ title, description, path, image: picture = "/og.png" }: { title: string; description: string; path: string; image?: string }) {
   const url = SITE_URL + path;
-  const image = `${SITE_URL}/og.png`;
+  const image = SITE_URL + picture;
   return [
     { title },
     { name: "description", content: description },
@@ -23,7 +23,7 @@ export function seo({ title, description, path }: { title: string; description: 
     { property: "og:image", content: image },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
-    { property: "og:image:alt", content: "kipit, one app for your friends: a trip's page on a computer, its chat on a phone" },
+    { property: "og:image:alt", content: title },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:image", content: image },
   ];

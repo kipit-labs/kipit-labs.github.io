@@ -2,7 +2,6 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration }
 import type { Route } from "./+types/root";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/bricolage-grotesque";
-import "./styles/site.css";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -11,7 +10,7 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" style={{ colorScheme: "light dark" }}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,7 +35,7 @@ export default function App() {
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const notFound = isRouteErrorResponse(error) && error.status === 404;
   return (
-    <main className="wrap error-page">
+    <main style={{ maxWidth: 640, margin: "0 auto", padding: "15vh 24px", fontFamily: "Geist Variable, sans-serif" }}>
       <title>{notFound ? "Page not found" : "Error"}</title>
       <meta name="robots" content="noindex" />
       <h1>{notFound ? "This page doesn't exist." : "Something went wrong."}</h1>

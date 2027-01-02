@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import { AppLogo, LabLogo } from "~/components/logos";
 import { Picker } from "~/components/Picker";
-import { APPS, appOf, DEMO, dotOf, KIPIT, OWN, STORY } from "~/lib/apps";
+import { APPS, appOf, DEMO, dotOf, KIPIT, MENU, OWN, pageOf, STORY } from "~/lib/apps";
 import { DESCRIPTION, GITHUB, SITE_URL, TITLE, seo } from "~/lib/site";
 import type { Route } from "./+types/home";
+import "~/styles/site.css";
 
 export const meta: Route.MetaFunction = () => [
   ...seo({ title: TITLE, description: DESCRIPTION, path: "/" }),
@@ -103,10 +104,10 @@ export default function Home() {
             {STORY.map((s) => (
               <li key={s.app} style={{ "--dot": dotOf(s.app) } as CSSProperties}>
                 <div className="say">
-                  <p className="in">
+                  <a className="in" href={pageOf(s.app)}>
                     <AppLogo id={s.app} size={28} />
                     {appOf(s.app).name}
-                  </p>
+                  </a>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
@@ -120,6 +121,15 @@ export default function Home() {
           <h2 id="apps-title">Take only what you need</h2>
           <p className="lead">Each app is its own small server. Leave one out and it isn’t in the menu. Add it later, and it starts working with the others.</p>
           <Picker />
+          <nav className="each" aria-label="A page for each app">
+            <span>See each one:</span>
+            {MENU.map((id) => (
+              <a key={id} href={pageOf(id)}>
+                <AppLogo id={id} size={26} />
+                {appOf(id).name}
+              </a>
+            ))}
+          </nav>
         </section>
 
         <section id="yours" className="section" aria-labelledby="yours-title">

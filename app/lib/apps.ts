@@ -18,6 +18,8 @@ export const APPS = [
 export type AppId = (typeof APPS)[number]["id"];
 
 export const appOf = (id: AppId) => APPS.find((a) => a.id === id)!;
+/** The app's own page. */
+export const pageOf = (id: AppId) => `/${appOf(id).name.toLowerCase()}/`;
 export const dotOf = (id: AppId) => colorOf(appOf(id).slot);
 
 /** The order of kipit's own menu. */
