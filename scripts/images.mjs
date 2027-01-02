@@ -1,6 +1,6 @@
 // Renders the PNGs in public/ with headless Chrome: the social card from scripts/og.html,
 // the apple-touch icon and the logo from scripts/avatar.svg. CHROME names the binary.
-// Run it after changing the projects or the logo: pnpm images
+// Run it after changing the hero, its pictures or the logo: pnpm images
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 

@@ -1,7 +1,6 @@
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
 import "@fontsource-variable/geist";
-import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/bricolage-grotesque";
 import "./styles/site.css";
 

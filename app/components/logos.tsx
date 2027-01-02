@@ -1,4 +1,5 @@
-import { CELLS, colorOf } from "~/lib/projects";
+import type { AppId } from "~/lib/apps";
+import { CELLS, colorOf } from "~/lib/colours";
 
 /** The kipit labs logo: the K, every dot filled. */
 export function LabLogo({ size = 32 }: { size?: number }) {
@@ -12,27 +13,16 @@ export function LabLogo({ size = 32 }: { size?: number }) {
   );
 }
 
-/** Each project's own logo, drawn in its slot's colour; a project without one gets a plain tile with its dot. */
-export function ProjectLogo({ id, color, size = 56 }: { id: string; color: string; size?: number }) {
+/** An app's own logo, from its repository's web/public/icon.svg. */
+export function AppLogo({ id, size }: { id: AppId; size: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 26 26" aria-hidden="true" className="project-logo">
-      {LOGOS[id] ?? (
-        <>
-          <rect x="1" y="1" width="24" height="24" rx="5" fill="#222228" />
-          <circle cx="13" cy="13" r="3.5" fill={color} />
-        </>
-      )}
+    <svg width={size} height={size} viewBox="0 0 26 26" aria-hidden="true">
+      {LOGOS[id]}
     </svg>
   );
 }
 
-const LOGOS: Record<string, React.ReactNode> = {
-  kipitiny: (
-    <>
-      <rect x="1" y="1" width="24" height="24" rx="5" fill="#0f1e3a" />
-      <rect x="6" y="15" width="5" height="5" rx="1" fill="#f5c518" />
-    </>
-  ),
+const LOGOS: Record<AppId, React.ReactNode> = {
   kipitrek: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#1a2b22" />
@@ -40,7 +30,7 @@ const LOGOS: Record<string, React.ReactNode> = {
       <path d="M5.5 20 9 14.6 12.5 20Z" fill="#ff6b4a" stroke="#ff6b4a" strokeWidth="1" strokeLinejoin="round" />
     </>
   ),
-  // The app icon from kipitfit's web/public/icon.svg: a barbell.
+  // a barbell.
   kipitfit: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#2a1a2e" />
@@ -53,7 +43,7 @@ const LOGOS: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
-  // The app icon from kipitchat's web/public/icon.svg: a speech bubble.
+  // a speech bubble.
   kipitchat: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#2e2114" />
@@ -70,7 +60,7 @@ const LOGOS: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
-  // The app icon from kipitshare's web/public/icon.svg: a download arrow into a tray.
+  // a download arrow into a tray.
   kipitshare: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#0c2533" />
@@ -88,7 +78,7 @@ const LOGOS: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
-  // The app icon from kipitspend's web/public/icon.svg: income up, spending down (dimmer).
+  // income up, spending down (dimmer).
   kipitspend: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#1c2410" />
@@ -98,7 +88,7 @@ const LOGOS: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
-  // The app icon from kipitdocs's web/public/icon.svg: a page.
+  // a page.
   kipitdocs: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#141a3a" />
@@ -108,7 +98,7 @@ const LOGOS: Record<string, React.ReactNode> = {
       </g>
     </>
   ),
-  // The app icon from kipitrip's web/public/icon.svg: a calendar with one day marked.
+  // a calendar with one day marked.
   kipitrip: (
     <>
       <rect x="1" y="1" width="24" height="24" rx="5" fill="#26262b" />
@@ -117,29 +107,6 @@ const LOGOS: Record<string, React.ReactNode> = {
         <path d="M8.3 9v3M12.7 9v3" />
       </g>
       <circle cx="12.4" cy="17.2" r="1.4" fill="#e5e5ea" />
-    </>
-  ),
-  kipitidy: (
-    <>
-      <rect x="1" y="1" width="24" height="24" rx="5" fill="#1a1530" />
-      <rect x="6" y="11.9" width="3.6" height="3.6" rx=".8" fill="#8b5cf6" />
-      <rect x="10.5" y="11.9" width="3.6" height="3.6" rx=".8" fill="#8b5cf6" opacity=".4" />
-      <rect x="6" y="16.4" width="3.6" height="3.6" rx=".8" fill="#8b5cf6" />
-      <rect x="10.5" y="16.4" width="3.6" height="3.6" rx=".8" fill="#8b5cf6" />
-    </>
-  ),
-  // kipitid's logo.svg: an account in front, a friend behind.
-  kipitid: (
-    <>
-      <rect x="1" y="1" width="24" height="24" rx="5" fill="#2e1526" />
-      <g fill="#ff4fa3" opacity=".4">
-        <circle cx="12.35" cy="12.8" r="1.61" />
-        <path d="M9.69 18.12a2.66 2.66 0 0 1 5.32 0Z" />
-      </g>
-      <g fill="#ff4fa3">
-        <circle cx="8.15" cy="14.62" r="1.89" />
-        <path d="M5 20.5a3.15 3.15 0 0 1 6.3 0Z" />
-      </g>
     </>
   ),
 };
